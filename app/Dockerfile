@@ -11,6 +11,8 @@ FROM python:3.12-slim
 ARG APP_VERSION=dev
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     PATH="/opt/venv/bin:$PATH" APP_VERSION=${APP_VERSION}
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --uid 1000 app
 WORKDIR /home/app
 COPY --from=builder /opt/venv /opt/venv

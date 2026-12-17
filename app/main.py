@@ -1,4 +1,5 @@
 """Tiny demo app: proves the web server, the database and the health check work."""
+
 import os
 
 import psycopg2
@@ -14,7 +15,10 @@ def connect():
 
 def init_db():
     with connect() as conn, conn.cursor() as cur:
-        cur.execute("CREATE TABLE IF NOT EXISTS visits (id SERIAL PRIMARY KEY, at TIMESTAMPTZ DEFAULT now())")
+        cur.execute(
+            "CREATE TABLE IF NOT EXISTS visits "
+            "(id SERIAL PRIMARY KEY, at TIMESTAMPTZ DEFAULT now())"
+        )
 
 
 @app.get("/")

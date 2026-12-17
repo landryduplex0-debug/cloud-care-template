@@ -1,0 +1,6 @@
+# Used on the server: run the image built by CI instead of building locally.
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --no-build
+services:
+  app:
+    image: ${APP_IMAGE}:${APP_VERSION}
+    pull_policy: always
