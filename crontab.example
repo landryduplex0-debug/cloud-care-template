@@ -1,0 +1,5 @@
+# crontab -e  (adjust the path)
+# Backup every day at 02:00
+0 2 * * * cd /opt/cloudcare && ./scripts/backup.sh >> /var/log/cloudcare-backup.log 2>&1
+# Restore test every Sunday at 03:00
+0 3 * * 0 cd /opt/cloudcare && ./scripts/test-restore.sh >> /var/log/cloudcare-restore-test.log 2>&1

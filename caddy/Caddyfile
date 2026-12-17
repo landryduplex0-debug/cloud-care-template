@@ -1,0 +1,6 @@
+# Caddy gets and renews HTTPS certificates automatically for a real domain.
+# With DOMAIN=localhost it uses a local self-signed certificate.
+{$DOMAIN:localhost} {
+	encode gzip
+	reverse_proxy app:8000
+}
